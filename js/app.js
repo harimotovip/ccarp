@@ -156,20 +156,13 @@ class MB500App {
   populateTopicFilters() {
     const sel = document.getElementById('topic-select');
     if (!sel) return;
-    sel.innerHTML = '<option value="all">📚 所有章节 (Topic 1 ~ 20)</option>';
-    const csGroup = document.createElement('optgroup');
-    csGroup.label = '🏢 Case Study 案例专题 (同背景连刷)';
-    csGroup.innerHTML = `
-      <option value="cs_all">🏢 全部 Case Study 合集 (35题)</option>
-      <option value="cs_munson">🏢 Case Study 1: Munson's Pickles (11题)</option>
-      <option value="cs_adatum">🏢 Case Study 2: ADatum Corporation (10题)</option>
-      <option value="cs_wideworld">🏢 Case Study 3: Wide World Importers (14题)</option>
-    `;
-    sel.appendChild(csGroup);
+    sel.innerHTML = '<option value="all">📚 所有领域 (Domains 1 ~ 5 · 163题)</option>';
     const topicGroup = document.createElement('optgroup');
-    topicGroup.label = '📖 按章节筛选 (Topic 1 ~ 20)';
+    topicGroup.label = '📖 按考纲领域筛选 (Domains 1 ~ 5)';
     this.topics.forEach(t => {
-      topicGroup.innerHTML += `<option value="${t.id}">Topic ${t.id}: ${t.name_ja} (${t.total_questions}题)</option>`;
+      const id = t.topic ?? t.id;
+      const count = t.count ?? t.total_questions ?? 0;
+      topicGroup.innerHTML += `<option value="${id}">Domain ${id}: ${t.name_ja} (${count}题)</option>`;
     });
     sel.appendChild(topicGroup);
   }
