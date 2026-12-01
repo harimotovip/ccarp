@@ -1,27 +1,37 @@
 [
   {
     "topic": 1,
-    "name_ja": "エージェント設計とオーケストレーション (Agentic Architecture & Orchestration)",
-    "count": 66
-  },
-  {
-    "topic": 2,
-    "name_ja": "ツール設計と MCP 統合 (Tool Design & MCP Integration)",
-    "count": 21
-  },
-  {
-    "topic": 3,
-    "name_ja": "Claude Code と開発ワークフロー (Claude Code & Developer Workflows)",
-    "count": 23
-  },
-  {
-    "topic": 4,
-    "name_ja": "プロンプト設計と構造化出力 (Prompt Engineering & Structured Output)",
+    "name_ja": "ソリューション設計とアーキテクチャ (Solution Design & Architecture)",
     "count": 11
   },
   {
+    "topic": 2,
+    "name_ja": "Claude モデル・プロンプト・コンテキスト設計 (Models, Prompting & Context)",
+    "count": 11
+  },
+  {
+    "topic": 3,
+    "name_ja": "統合・RAG・MCP 連携 (Integration)",
+    "count": 17
+  },
+  {
+    "topic": 4,
+    "name_ja": "評価・テスト・最適化 (Evaluation, Testing & Optimization)",
+    "count": 19
+  },
+  {
     "topic": 5,
-    "name_ja": "コンテキスト管理・検索・信頼性 (Context Management, Retrieval & Reliability)",
-    "count": 42
+    "name_ja": "ガバナンス・安全性・リスク管理 (Governance, Safety & Risk Management)",
+    "count": 35
+  },
+  {
+    "topic": 6,
+    "name_ja": "ステークホルダー連携とライフサイクル管理 (Stakeholder & Lifecycle Mgmt)",
+    "count": 36
+  },
+  {
+    "topic": 7,
+    "name_ja": "開発者生産性と運用イネーブルメント (Developer Productivity & Ops)",
+    "count": 34
   }
 ]

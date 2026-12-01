@@ -156,9 +156,9 @@ class MB500App {
   populateTopicFilters() {
     const sel = document.getElementById('topic-select');
     if (!sel) return;
-    sel.innerHTML = '<option value="all">📚 所有领域 (Domains 1 ~ 5 · 163题)</option>';
+    sel.innerHTML = '<option value="all">📚 所有领域 (Domains 1 ~ 7 · 163题)</option>';
     const topicGroup = document.createElement('optgroup');
-    topicGroup.label = '📖 按考纲领域筛选 (Domains 1 ~ 5)';
+    topicGroup.label = '📖 按考纲领域筛选 (Domains 1 ~ 7)';
     this.topics.forEach(t => {
       const id = t.topic ?? t.id;
       const count = t.count ?? t.total_questions ?? 0;
@@ -586,15 +586,15 @@ class MB500App {
                           onchange="window.mbApp.handleHotspotDropdownChange(${box.box_id}, this.value)">
                           <option value="" disabled ${!currentVal ? 'selected' : ''}>-- 请点击下拉选择 (Select option) --</option>
                           ${box.options.map((opt, oIdx) => {
-                            const optJa = (box.options_ja && box.options_ja[oIdx]) ? box.options_ja[oIdx] : opt;
-                            let dispOpt = opt;
-                            if (this.language === 'ja') dispOpt = optJa;
-                            else if (this.language !== 'en' && optJa && optJa !== opt) dispOpt = `${optJa} (${opt})`;
-                            return `
+        const optJa = (box.options_ja && box.options_ja[oIdx]) ? box.options_ja[oIdx] : opt;
+        let dispOpt = opt;
+        if (this.language === 'ja') dispOpt = optJa;
+        else if (this.language !== 'en' && optJa && optJa !== opt) dispOpt = `${optJa} (${opt})`;
+        return `
                             <option value="${this.escapeHtml(opt)}" ${currentVal === opt ? 'selected' : ''}>
                               ${this.escapeHtml(dispOpt)}
                             </option>`;
-                          }).join('')}
+      }).join('')}
                         </select>
                         <div class="dropdown-feedback" id="feedback-box-${box.box_id}"></div>
                       </div>
@@ -1230,15 +1230,15 @@ class MB500App {
       <div class="exam-home-card">
         <div class="exam-header-banner">
           <h2>🎯 CCAR-P 全真模拟考试系统</h2>
-          <p>模拟 Claude 认证架构师官方考试环境：700分及格 (总分1000分)，题型全真模拟，考后出具深度分析报告</p>
+          <p>模拟 Anthropic CCAR-P 官方考试环境：720分及格 (总分1000分)，题型全真模拟，考后出具深度分析报告</p>
         </div>
 
         <div class="exam-modes-grid">
           <div class="mode-card" onclick="window.mbApp.startExamWithConfig('standard')">
             <div class="mode-icon">🏆</div>
             <h3>标准全真模考</h3>
-            <p>50道精选题，随机全题库抽取，限时 120 分钟</p>
-            <span class="btn btn-primary">立即开始 (50题)</span>
+            <p>70道精选题，随机全题库抽取，限时 120 分钟（720分及格）</p>
+            <span class="btn btn-primary">立即开始 (70题)</span>
           </div>
 
           <div class="mode-card" onclick="window.mbApp.startExamWithConfig('quick')">
@@ -1519,7 +1519,7 @@ class MB500App {
         </div>
 
         <div class="topic-stats-section">
-          <h3>📚 5 大考纲领域深度掌握率</h3>
+          <h3>📚 7 大考纲领域深度掌握率</h3>
           <div class="topic-stats-grid">
             ${stats.topicStats.map(ts => {
       const pct = ts.answered > 0 ? Math.round((ts.correct / ts.answered) * 100) : 0;

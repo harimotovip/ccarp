@@ -41,7 +41,7 @@ class ExamEngine {
     if (this.examConfig.mode === 'quick') {
       this.questions = this.shuffle(pool).slice(0, 20);
     } else if (this.examConfig.mode === 'standard') {
-      this.questions = this.shuffle(pool).slice(0, 50);
+      this.questions = this.shuffle(pool).slice(0, 70);
     } else if (this.examConfig.mode === 'all') {
       this.questions = pool; // all 400 questions in order
     } else if (this.examConfig.mode === 'all_random') {
@@ -167,9 +167,9 @@ class ExamEngine {
 
     const totalQuestions = this.questions.length;
     const accuracy = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
-    // Microsoft Passing Scale: 700 / 1000
+    // CCAR-P Passing Scale: 720 / 1000
     const scaledScore = Math.round((correctCount / totalQuestions) * 1000);
-    const passed = scaledScore >= 700;
+    const passed = scaledScore >= 720;
 
     this.examResult = {
       examId: 'exam_' + Date.now(),
