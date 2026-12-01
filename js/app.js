@@ -1519,14 +1519,14 @@ class MB500App {
         </div>
 
         <div class="topic-stats-section">
-          <h3>📚 20 个章节深度掌握率</h3>
+          <h3>📚 5 大考纲领域深度掌握率</h3>
           <div class="topic-stats-grid">
             ${stats.topicStats.map(ts => {
       const pct = ts.answered > 0 ? Math.round((ts.correct / ts.answered) * 100) : 0;
       return `
                 <div class="topic-stat-box">
                   <div class="ts-header">
-                    <strong>Topic ${ts.topic}</strong>
+                    <strong>Domain ${ts.topic}</strong>
                     <span>${ts.answered}/${ts.total} 题</span>
                   </div>
                   <div class="ts-name">${ts.name_ja}</div>
