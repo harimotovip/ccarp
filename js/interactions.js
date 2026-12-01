@@ -191,7 +191,10 @@ class InteractionEngine {
         q.hotspot_boxes.forEach(box => {
           const userVal = this.hotspotSelections[box.box_id];
           userAnswers.push(`Box ${box.box_id}: ${userVal || '未选'}`);
-          if (userVal && userVal.trim().toLowerCase() === box.answer.trim().toLowerCase()) {
+          const ansIdx = (box.options || []).findIndex(o => o.trim().toLowerCase() === box.answer.trim().toLowerCase());
+          const ansJa = (ansIdx >= 0 && box.options_ja && box.options_ja[ansIdx]) ? box.options_ja[ansIdx].trim().toLowerCase() : '';
+          const uNorm = (userVal || '').trim().toLowerCase();
+          if (uNorm && (uNorm === box.answer.trim().toLowerCase() || (ansJa && uNorm === ansJa))) {
             correctCount++;
           }
         });

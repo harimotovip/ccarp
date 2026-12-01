@@ -98,12 +98,45 @@ class MB500App {
   }
 
   setLanguage(lang) {
+    const savedSingle = window.appInteractions.selectedSingle;
+    const savedMulti = new Set(window.appInteractions.selectedMulti);
+    const savedHotspot = { ...this.userHotspotAnswers };
+    const wasAnswered = this.answeredState;
+
     this.language = lang;
     window.appStorage.saveSettings({ language: lang });
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === lang);
     });
     this.renderCurrent();
+
+    // Restore in-progress selections across language switch
+    if (savedSingle) {
+      window.appInteractions.selectedSingle = savedSingle;
+      const card = document.querySelector(`.option-card[data-key="${savedSingle}"]`);
+      if (card) card.classList.add('selected');
+    }
+    if (savedMulti.size > 0) {
+      window.appInteractions.selectedMulti = savedMulti;
+      savedMulti.forEach(k => {
+        const card = document.querySelector(`.option-card[data-key="${k}"]`);
+        if (card) card.classList.add('selected');
+      });
+    }
+    if (Object.keys(savedHotspot).length > 0) {
+      this.userHotspotAnswers = savedHotspot;
+      Object.entries(savedHotspot).forEach(([boxId, val]) => {
+        window.appInteractions.setHotspotSelection(boxId, val);
+        const sel = document.getElementById(`hotspot-select-${boxId}`);
+        if (sel) {
+          sel.value = val;
+          sel.classList.toggle('has-value', !!val);
+        }
+      });
+    }
+    if (wasAnswered) {
+      this.submitPracticeAnswer();
+    }
   }
 
   setMode(mode) {
@@ -782,7 +815,7 @@ class MB500App {
             ${q.hotspot_boxes.map(box => `
               <div class="hotspot-hero-item">
                 <span class="hero-box-tag">Box ${box.box_id}</span>
-                <span class="hero-box-val">${this.escapeHtml(box.answer)}</span>
+                <span class="hero-box-val">${this.escapeHtml(this.getHotspotAnswerLabel(box))}</span>
                 <span class="hero-box-title">${this.language === 'en' ? this.escapeHtml(box.title_en) : this.escapeHtml(box.title_ja || box.title_en)}</span>
               </div>
             `).join('')}
@@ -1039,6 +1072,17 @@ class MB500App {
     }
   }
 
+  getHotspotAnswerLabel(box) {
+    if (this.language === 'en' || !box.options || !box.options_ja) return box.answer;
+    const idx = box.options.findIndex(o => o.trim().toLowerCase() === (box.answer || '').trim().toLowerCase());
+    if (idx >= 0 && box.options_ja[idx]) {
+      return this.language === 'bilingual' && box.options_ja[idx] !== box.answer
+        ? `${box.options_ja[idx]} (${box.answer})`
+        : box.options_ja[idx];
+    }
+    return box.answer;
+  }
+
   submitPracticeAnswer() {
     const q = this.getCurrentQuestion();
     if (!q) return;
@@ -1062,8 +1106,10 @@ class MB500App {
       q.hotspot_boxes.forEach(box => {
         const selectEl = document.getElementById(`hotspot-select-${box.box_id}`);
         const feedbackEl = document.getElementById(`feedback-box-${box.box_id}`);
-        const userVal = (this.userHotspotAnswers[box.box_id] || '').trim();
-        const isCorrect = (userVal.toLowerCase() === box.answer.trim().toLowerCase());
+        const userVal = (this.userHotspotAnswers[box.box_id] || (selectEl ? selectEl.value : '') || '').trim();
+        const ansIdx = (box.options || []).findIndex(o => o.trim().toLowerCase() === box.answer.trim().toLowerCase());
+        const ansJa = (ansIdx >= 0 && box.options_ja && box.options_ja[ansIdx]) ? box.options_ja[ansIdx].trim().toLowerCase() : '';
+        const isCorrect = (userVal.toLowerCase() === box.answer.trim().toLowerCase()) || (!!ansJa && userVal.toLowerCase() === ansJa);
 
         if (selectEl) {
           selectEl.classList.remove('select-correct', 'select-wrong');
@@ -1075,7 +1121,7 @@ class MB500App {
           } else {
             feedbackEl.innerHTML = `
               <span class="feedback-badge wrong">✗ 未答对</span>
-              <span class="feedback-correct-val">正解: <strong>${this.escapeHtml(box.answer)}</strong></span>
+              <span class="feedback-correct-val">正解: <strong>${this.escapeHtml(this.getHotspotAnswerLabel(box))}</strong></span>
             `;
           }
         }
@@ -1144,7 +1190,7 @@ class MB500App {
               selectEl.classList.add('select-correct');
             }
             if (feedbackEl) {
-              feedbackEl.innerHTML = `<span class="feedback-badge correct">✓ 官方正解: <strong>${this.escapeHtml(box.answer)}</strong></span>`;
+              feedbackEl.innerHTML = `<span class="feedback-badge correct">✓ 官方正解: <strong>${this.escapeHtml(this.getHotspotAnswerLabel(box))}</strong></span>`;
             }
           });
         }
