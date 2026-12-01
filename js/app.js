@@ -318,7 +318,7 @@ class MB500App {
       <div class="question-card" id="qcard-${q.id}">
         <div class="question-header">
           <div class="q-meta">
-            <span class="topic-pill">Topic ${q.topic}</span>
+            <span class="topic-pill">Domain ${q.topic}</span>
             <span class="q-index-pill">#${q.q_num} (ID: ${q.id})</span>
             ${typeBadges[q.type] || ''}
             ${q.ai_verdict && q.ai_verdict.is_dump_wrong ? '<span class="badge badge-red pulse">⚠️ 题库官方答案疑似有误</span>' : ''}
