@@ -1,0 +1,27 @@
+[
+  {
+    "topic": 1,
+    "name_ja": "エージェント設計とオーケストレーション (Agentic Architecture & Orchestration)",
+    "count": 66
+  },
+  {
+    "topic": 2,
+    "name_ja": "ツール設計と MCP 統合 (Tool Design & MCP Integration)",
+    "count": 21
+  },
+  {
+    "topic": 3,
+    "name_ja": "Claude Code と開発ワークフロー (Claude Code & Developer Workflows)",
+    "count": 23
+  },
+  {
+    "topic": 4,
+    "name_ja": "プロンプト設計と構造化出力 (Prompt Engineering & Structured Output)",
+    "count": 11
+  },
+  {
+    "topic": 5,
+    "name_ja": "コンテキスト管理・検索・信頼性 (Context Management, Retrieval & Reliability)",
+    "count": 42
+  }
+]
