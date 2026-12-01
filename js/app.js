@@ -1334,7 +1334,7 @@ class MB500App {
         <div class="exam-top-bar">
           <div class="exam-meta">
             <span>第 <strong>${exam.currentIndex + 1}</strong> / ${exam.questions.length} 题</span>
-            <span class="badge badge-blue">Topic ${q.topic}</span>
+            <span class="badge badge-blue">Domain ${q.topic}</span>
           </div>
           <div class="exam-timer" id="exam-timer">⏱️ 02:00:00</div>
           <div class="exam-top-actions">
@@ -1354,7 +1354,36 @@ class MB500App {
           </div>
 
           <div class="exam-options">
-            ${q.options.map(opt => `
+            ${q.type === 'hotspot' && q.hotspot_boxes && q.hotspot_boxes.length > 0 ? `
+              <table class="hotspot-native-table">
+                <tbody>
+                  ${q.hotspot_boxes.map(box => {
+        const savedMap = (exam.userAnswers[exam.currentIndex]?.selected && typeof exam.userAnswers[exam.currentIndex].selected === 'object')
+          ? exam.userAnswers[exam.currentIndex].selected : {};
+        const curVal = savedMap[box.box_id] || '';
+        const reqTitle = this.language === 'en' ? box.title_en : (box.title_ja || box.title_en);
+        return `
+                      <tr class="hotspot-row">
+                        <td class="req-cell">
+                          <span class="box-badge">Box ${box.box_id}</span>
+                          <div class="req-text-primary">${this.escapeHtml(reqTitle)}</div>
+                        </td>
+                        <td class="val-cell">
+                          <select class="native-dropdown ${curVal ? 'has-value' : ''}"
+                                  onchange="window.mbApp.selectExamHotspot(${box.box_id}, this.value)">
+                            <option value="">-- 请选择 --</option>
+                            ${box.options.map((opt, idx) => {
+          const optLabel = (this.language !== 'en' && box.options_ja && box.options_ja[idx]) ? box.options_ja[idx] : opt;
+          return `<option value="${this.escapeHtml(opt)}" ${curVal === opt ? 'selected' : ''}>${this.escapeHtml(optLabel)}</option>`;
+        }).join('')}
+                          </select>
+                        </td>
+                      </tr>
+                    `;
+      }).join('')}
+                </tbody>
+              </table>
+            ` : q.options.map(opt => `
               <div class="option-card ${(exam.userAnswers[exam.currentIndex]?.selected || '').includes(opt.key) ? 'selected' : ''}" 
                    onclick="window.mbApp.selectExamOption('${opt.key}', ${q.type === 'multi_choice'})">
                 <div class="option-indicator">${opt.key}</div>
@@ -1405,6 +1434,18 @@ class MB500App {
 
     exam.recordAnswer(exam.currentIndex, { selected: nextAns });
     this.renderExamInterface();
+  }
+
+  selectExamHotspot(boxId, val) {
+    const exam = window.appExam;
+    const prev = exam.userAnswers[exam.currentIndex]?.selected;
+    const nextMap = (prev && typeof prev === 'object') ? { ...prev } : {};
+    if (val) {
+      nextMap[boxId] = val;
+    } else {
+      delete nextMap[boxId];
+    }
+    exam.recordAnswer(exam.currentIndex, { selected: Object.keys(nextMap).length > 0 ? nextMap : '' });
   }
 
   toggleExamFlag() {
@@ -1459,7 +1500,7 @@ class MB500App {
           </div>
           <div class="result-info">
             <h2>${result.passed ? '🎉 恭喜！模拟考试通过 (PASS)' : '💪 遗憾未通过 (FAIL)'}</h2>
-            <p>微软及格线为 700 分。正确率: <strong>${result.accuracy}%</strong> (${result.correctCount}/${result.totalQuestions}) · 耗时: ${result.timeSpentFormatted}</p>
+            <p>CCAR-P 官方及格线为 720 分。正确率: <strong>${result.accuracy}%</strong> (${result.correctCount}/${result.totalQuestions}) · 耗时: ${result.timeSpentFormatted}</p>
           </div>
         </div>
 
@@ -1470,13 +1511,13 @@ class MB500App {
         </div>
 
         <div class="topic-breakdown-card">
-          <h3>📊 各章节掌握率分析 (Topic Breakdown)</h3>
+          <h3>📊 各考纲领域掌握率分析 (Domain Breakdown)</h3>
           <div class="topic-bars-list">
             ${result.topicBreakdown.map(tb => {
       const pct = tb.total > 0 ? Math.round((tb.correct / tb.total) * 100) : 0;
       return `
                 <div class="topic-break-row">
-                  <span class="t-name">Topic ${tb.topic}: ${tb.name}</span>
+                  <span class="t-name">Domain ${tb.topic}: ${tb.name}</span>
                   <div class="t-bar-wrap">
                     <div class="t-bar-fill" style="width: ${pct}%;"></div>
                   </div>

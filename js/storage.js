@@ -112,7 +112,7 @@ class StorageManager {
   }
 
   getStatistics(allQuestions = []) {
-    const totalQuestions = allQuestions.length || 400;
+    const totalQuestions = allQuestions.length || 163;
     const answeredIds = Object.keys(this.answers);
     const totalAnswered = answeredIds.length;
     const correctCount = answeredIds.filter(id => this.answers[id].isCorrect).length;

@@ -134,8 +134,10 @@ class ExamEngine {
         const u = (userAns.selected || '').split('').sort().join('').toUpperCase();
         const t = targetAns.split('').sort().join('').toUpperCase();
         isCorrect = (u === t);
+      } else if (q.type === 'hotspot' && q.hotspot_boxes && q.hotspot_boxes.length > 0) {
+        const selObj = (typeof userAns.selected === 'object' && userAns.selected) ? userAns.selected : {};
+        isCorrect = q.hotspot_boxes.every(b => (selObj[b.box_id] || '').toLowerCase() === (b.answer || '').toLowerCase());
       } else {
-        // Hotspot / Drag & Drop
         isCorrect = userAns.selected ? true : false;
       }
 
