@@ -1,5 +1,5 @@
-// Service Worker for CCAR-P Offline Quiz Tool - v3
-const CACHE_NAME = 'ccarp-cache-v3';
+// Service Worker for CCAR-P Offline Quiz Tool - v4
+const CACHE_NAME = 'ccarp-cache-v4';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

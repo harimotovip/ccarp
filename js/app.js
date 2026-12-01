@@ -576,7 +576,7 @@ class MB500App {
                     <td class="req-cell">
                       <span class="box-badge">Box ${box.box_id}</span>
                       <div class="req-text-primary">${this.language === 'en' ? this.escapeHtml(reqTitleEn) : this.escapeHtml(reqTitleJa)}</div>
-                      ${(this.language !== 'en' && reqTitleEn !== reqTitleJa) ? `<div class="req-text-secondary">${this.escapeHtml(reqTitleEn)}</div>` : ''}
+                      ${(this.language === 'bilingual' && reqTitleEn !== reqTitleJa) ? `<div class="req-text-secondary">${this.escapeHtml(reqTitleEn)}</div>` : ''}
                     </td>
                     <td class="val-cell">
                       <div class="select-wrapper">

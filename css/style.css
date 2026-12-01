@@ -1872,6 +1872,45 @@ body {
   .t-name {
     width: 120px;
   }
+
+  /* Mobile Hotspot Card Layout (Stack Requirement above Dropdown) */
+  .hotspot-native-table thead {
+    display: none;
+  }
+
+  .hotspot-native-table,
+  .hotspot-native-table tbody,
+  .hotspot-native-table tr.hotspot-row,
+  .hotspot-native-table td.req-cell,
+  .hotspot-native-table td.val-cell {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hotspot-native-table tr.hotspot-row {
+    padding: 0.85rem;
+    border-bottom: 1.5px solid var(--border-color);
+  }
+
+  .hotspot-native-table tr.hotspot-row:last-child {
+    border-bottom: none;
+  }
+
+  .hotspot-native-table td.req-cell {
+    padding: 0 0 0.6rem 0;
+    border-bottom: none;
+  }
+
+  .hotspot-native-table td.val-cell {
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .native-dropdown {
+    font-size: 0.92rem;
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 400px) {
