@@ -1173,11 +1173,33 @@ class MB500App {
   }
 
   jumpToQuestion(targetNum) {
-    const idx = this.activeList.findIndex(q => q.id === targetNum || q.q_num === targetNum);
+    let idx = this.activeList.findIndex(q => q.id === targetNum || q.q_num === targetNum);
+    if (idx === -1) {
+      const existsInAll = this.questions.some(q => q.id === targetNum || q.q_num === targetNum);
+      if (existsInAll) {
+        this.filterTopic = 'all';
+        this.filterType = 'all';
+        this.searchQuery = '';
+        const topicSel = document.getElementById('topic-select');
+        const typeSel = document.getElementById('type-select');
+        const searchIn = document.getElementById('search-input');
+        if (topicSel) topicSel.value = 'all';
+        if (typeSel) typeSel.value = 'all';
+        if (searchIn) searchIn.value = '';
+        this.activeList = [...this.questions];
+        idx = this.activeList.findIndex(q => q.id === targetNum || q.q_num === targetNum);
+      }
+    }
     if (idx !== -1) {
       this.currentIndex = idx;
       this.answeredState = false;
+      this.userHotspotAnswers = {};
       this.renderCurrent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const jumpIn = document.getElementById('jump-input');
+      if (jumpIn) jumpIn.blur();
+    } else {
+      alert(`未找到题号 #${targetNum}（有效范围：1 ~ ${this.questions.length}）`);
     }
   }
 
@@ -1707,10 +1729,21 @@ class MB500App {
 
     // Jump input
     const jumpBtn = document.getElementById('btn-jump');
+    const jumpInput = document.getElementById('jump-input');
+    const triggerJump = () => {
+      if (!jumpInput) return;
+      const val = parseInt(jumpInput.value.trim(), 10);
+      if (!isNaN(val)) this.jumpToQuestion(val);
+    };
     if (jumpBtn) {
-      jumpBtn.addEventListener('click', () => {
-        const val = parseInt(document.getElementById('jump-input').value);
-        if (!isNaN(val)) this.jumpToQuestion(val);
+      jumpBtn.addEventListener('click', triggerJump);
+    }
+    if (jumpInput) {
+      jumpInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          triggerJump();
+        }
       });
     }
 
